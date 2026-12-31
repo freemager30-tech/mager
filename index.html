@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم مجر | أشهى المأكولات الشرقية والمشويات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        espresso: '#1E1B18',
+                        charcoal: '#2C2621',
+                        gold: '#D4A373',
+                        amberGold: '#C59B5F',
+                        cream: '#FAF7F2',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #FAF7F2; color: #1E1B18; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF7F2; }
+        ::-webkit-scrollbar-thumb { background: #D4A373; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C59B5F; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-gold selection:text-white">
+
+    <nav class="sticky top-0 z-40 bg-espresso/95 backdrop-blur-md text-cream shadow-lg border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold text-xl">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-gold tracking-wide">مطعم مجر</h1>
+                        <p class="text-[11px] text-cream/70 -mt-1">نكهة التراث في كل لقمة</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="#home" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#menu" class="hover:text-gold transition-colors">قائمة الطعام</a>
+                    <a href="#about" class="hover:text-gold transition-colors">عن المطعم</a>
+                    <a href="#contact" class="hover:text-gold transition-colors">تواصل معنا</a>
+                </div>
+
+                <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-gold hover:bg-amberGold text-espresso font-bold px-4 py-2.5 rounded-full transition-all transform active:scale-95 shadow-md">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span class="hidden sm:inline text-sm">السلة</span>
+                    <span id="cart-badge" class="bg-espresso text-gold text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center shadow-inner">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative bg-espresso text-cream overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#D4A373 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 flex flex-col items-center text-center">
+            <span class="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 text-gold text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6">
+                <i class="fa-solid fa-star text-xs"></i> أشهى المأكولات الشرقية والمشويات على الفحم
+            </span>
+            <h2 class="text-4xl sm:text-6xl font-extrabold leading-tight mb-6 max-w-3xl">
+                مرحباً بكم في <span class="text-gold">مطعم مجر</span>
+            </h2>
+            <p class="text-base sm:text-xl text-cream/80 max-w-2xl mb-10 leading-relaxed">
+                نقدم لكم تجربة طعام مصرية وشرقية لا تُنسى، محضّرة بأجود المكونات الطازجة والتوابل الأصيلة يومياً لإرضاء جميع الأذواق.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#menu" class="bg-gold hover:bg-amberGold text-espresso font-extrabold px-8 py-3.5 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> تصفح قائمة الطعام
+                </a>
+                <a href="tel:01014493701" class="bg-charcoal hover:bg-charcoal/80 border border-gold/30 text-cream font-bold px-8 py-3.5 rounded-full transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> اتصل الآن: 01014493701
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="text-center mb-12">
+            <h3 class="text-gold font-bold text-sm sm:text-base tracking-wide mb-2">اكتشف أطباقنا المميزة</h3>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso">قائمة الطعام والأسعار</h2>
+            <div class="w-24 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div id="category-tabs" class="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-4 mb-10"></div>
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </section>
+
+    <section id="about" class="bg-charcoal text-cream py-16 border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-2xl bg-espresso/50 border border-gold/10">
+                    <div class="w-14 h-14 mx-auto bg-gold/20 text-gold rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">مشويات طازجة على الفحم</h4>
+                    <p class="text-cream/70 text-sm leading-relaxed">لحوم بلدية طازجة متبلة بخلطتنا السرية وتُشوى يومياً على الفحم الطبيعي.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-espresso/50 border border-gold/10">
+                    <div class="w-14 h-14 mx-auto bg-gold/20 text-gold rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">توصيل سريع وساخن</h4>
+                    <p class="text-cream/70 text-sm leading-relaxed">خدمة توصيل سريعة تغطي جميع المناطق المجاورة مع تغليف حراري يحافظ على جودة الطعام.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-espresso/50 border border-gold/10">
+                    <div class="w-14 h-14 mx-auto bg-gold/20 text-gold rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">جودة ونظافة فائقة</h4>
+                    <p class="text-cream/70 text-sm leading-relaxed">نلتزم بأعلى معايير الجودة والنظافة في اختيار المكونات وتجهيز كافة الوجبات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-espresso text-cream pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-cream/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-gold">مطعم مجر</h3>
+                    </div>
+                    <p class="text-cream/70 text-sm leading-relaxed mb-6">
+                        وجهتك الأولى للمأكولات الشرقية الأصيلة والمشويات الفاخرة في أجواء عائلية دافئة ومريحة.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://wa.me/201014493701" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-charcoal hover:bg-gold hover:text-espresso flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="tel:01014493701" class="w-9 h-9 rounded-full bg-charcoal hover:bg-gold hover:text-espresso flex items-center justify-center transition-colors"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-gold mb-4">مواعيد العمل</h4>
+                    <ul class="space-y-3 text-sm text-cream/80">
+                        <li class="flex justify-between border-b border-cream/10 pb-2">
+                            <span>السبت - الأربعاء</span>
+                            <span class="font-semibold text-gold">12:00 ظ - 1:00 ص</span>
+                        </li>
+                        <li class="flex justify-between border-b border-cream/10 pb-2">
+                            <span>الخميس - الجمعة</span>
+                            <span class="font-semibold text-gold">12:00 ظ - 2:30 ص</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-gold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-3 text-sm text-cream/80">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1"></i>
+                            <span>مصر / كفر الشيخ / سخا / امام صالون الكومي</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold"></i>
+                            <a href="tel:01014493701" class="hover:text-gold transition-colors font-semibold" dir="ltr">01014493701</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-gold text-base"></i>
+                            <a href="https://wa.me/201014493701" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors" dir="ltr">01014493701</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center pt-8 text-xs text-cream/50">
+                <p>© 2026 مطعم مجر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-espresso/70 backdrop-blur-sm"></div>
+        <div class="fixed inset-y-0 left-0 w-full max-w-md bg-cream shadow-2xl flex flex-col z-10">
+            <div class="bg-espresso text-cream px-6 py-5 flex items-center justify-between border-b border-gold/20">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bag-shopping text-gold text-xl"></i>
+                    <h3 class="text-xl font-bold">سلة الطلبات</h3>
+                </div>
+                <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-charcoal hover:bg-gold hover:text-espresso flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+            <div class="bg-white border-t border-espresso/10 p-6 shadow-inner">
+                <div class="flex justify-between items-center mb-2 text-sm text-espresso/70">
+                    <span>المجموع الفرعي</span>
+                    <span id="cart-subtotal">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center mb-4 text-sm text-espresso/70">
+                    <span>رسوم التوصيل (تقديرية)</span>
+                    <span id="cart-delivery">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center mb-6 pt-3 border-t border-espresso/10">
+                    <span class="text-lg font-extrabold text-espresso">الإجمالي الكلي</span>
+                    <span id="cart-total" class="text-2xl font-extrabold text-amberGold">0 ج.م</span>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> إتمام الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-espresso text-cream border-r-4 border-gold px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-gold text-xl"></i>
+        <span id="toast-message" class="text-sm font-bold">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <script>
+        const categories = [
+            { id: 'all', name: 'الكل', icon: 'fa-border-all' },
+            { id: 'grills', name: 'مشويات', icon: 'fa-fire' },
+            { id: 'mains', name: 'وجبات رئيسية وطواجن', icon: 'fa-bowl-rice' },
+            { id: 'appetizers', name: 'مقبلات وسلطات', icon: 'fa-plate-wheat' },
+            { id: 'desserts', name: 'حلويات', icon: 'fa-cake-candles' },
+            { id: 'drinks', name: 'مشروبات', icon: 'fa-mug-hot' }
+        ];
+
+        const menuItems = [
+            { id: 1, name: 'كباب بلدي مشوي على الفحم', category: 'grills', price: 280, desc: 'قطع لحم ضاني وبتلو متبلة ومشوية على الفحم، تقدم مع أرز بسمتي وسلطة طحينة وعيش بلدي.', icon: 'fa-fire-flame-curved', gradient: 'from-amber-900 to-stone-800', badge: 'الأكثر طلباً' },
+            { id: 2, name: 'كفتة الحاتي الفاخرة', category: 'grills', price: 210, desc: 'كفتة لحم بلدي طازج مشوية على الأسياخ مع البصل والبقدونس والبهارات الشرقية.', icon: 'fa-drumstick-bite', gradient: 'from-stone-800 to-amber-800', badge: '' },
+            { id: 3, name: 'طاجن مشويات مجر (مشكل عائلي)', category: 'grills', price: 420, desc: 'تشكيلة فاخرة من الكباب، الكفتة، الشيش طاووق، الطرب، والريش المشوية على الفحم.', icon: 'fa-utensils', gradient: 'from-amber-950 to-amber-700', badge: 'طبق عائلي' },
+            { id: 4, name: 'ريش ضاني مشوية', category: 'grills', price: 320, desc: 'ريش ضاني بلدي طرية متبلة بالروزماري والفلفل الأسود، مشوية بإتقان على الفحم.', icon: 'fa-fire', gradient: 'from-red-950 to-stone-800', badge: 'مميز' },
+            { id: 5, name: 'طرب ضاني مشوي', category: 'grills', price: 240, desc: 'كفتة بلدي ملفوفة بمنديل ضاني طبيعي ومشوية على نار هادئة لمذاق غني.', icon: 'fa-fire-flame-curved', gradient: 'from-stone-900 to-amber-900', badge: '' },
+            { id: 6, name: 'نيفة ضاني بالخلطة', category: 'grills', price: 310, desc: 'نيفة ضاني طازجة مطهوة ومشوية بتتبيلة مجر الخاصة لتذوب في الفم.', icon: 'fa-bone', gradient: 'from-amber-950 to-neutral-900', badge: '' },
+            { id: 7, name: 'شيش طاووق متبل', category: 'grills', price: 185, desc: 'صدور دجاج طرية متبلة بالزبادي والزعتر والبابريكا، مشوية مع الفلفل الملون.', icon: 'fa-pepper-hot', gradient: 'from-orange-900 to-amber-800', badge: '' },
+            { id: 8, name: 'فراخ مشوية على الفحم (كاملة)', category: 'grills', price: 290, desc: 'دجاجة كاملة متبلة بالليمون والثوم والبهارات، مشوية على الفحم وتقدم مع أرز وسلطات.', icon: 'fa-drumstick-bite', gradient: 'from-yellow-900 to-stone-800', badge: 'الأكثر طلباً' },
+
+            { id: 9, name: 'فتة موزة ضاني بالسمن البلدي', category: 'mains', price: 310, desc: 'موزة ضاني مطهوة ببطء حتى الذوبان على طبقة أرز وعيش محمص وصلصة الثوم والخل.', icon: 'fa-bowl-food', gradient: 'from-stone-900 to-amber-900', badge: 'مميز' },
+            { id: 10, name: 'طاجن عكاوي بالبصل المكرمل', category: 'mains', price: 280, desc: 'عكاوي بلدي مطهوة في الفخار بالفرن مع البصل المكرمل والطماطم وبهارات مجر.', icon: 'fa-fire-burner', gradient: 'from-amber-900 to-neutral-900', badge: '' },
+            { id: 11, name: 'طاجن لسان عصفور باللحمة', category: 'mains', price: 195, desc: 'لسان عصفور محمر بالسمن البلدي مع قطع اللحم البتلو في صوص الطماطم بالفرن.', icon: 'fa-bowl-rice', gradient: 'from-orange-950 to-stone-800', badge: '' },
+            { id: 12, name: 'طاجن بامية باللحمة الضاني', category: 'mains', price: 220, desc: 'بامية بلدي بالطشة مع قطع اللحم الضاني الطري في صلصة طماطم طازجة.', icon: 'fa-pepper-hot', gradient: 'from-emerald-950 to-amber-900', badge: 'جديد' },
+            { id: 13, name: 'حمام محشي فريك أو أرز', category: 'mains', price: 185, desc: 'زوج حمام بلدي محشي فريك صعيدي أو أرز بالكبد والقوانص ومحمر بالسمن البلدي.', icon: 'fa-feather', gradient: 'from-stone-800 to-amber-900', badge: 'الأكثر طلباً' },
+            { id: 14, name: 'ملوخية بالثوم مع فراخ محمرة', category: 'mains', price: 175, desc: 'طشة ملوخية مصرية أصيلة بالكسبرة والثوم تقدم مع أرز بالشعرية ونصف دجاجة محمرة.', icon: 'fa-leaf', gradient: 'from-emerald-950 to-stone-800', badge: '' },
+            { id: 15, name: 'بانية مقرمش مع مكرونة', category: 'mains', price: 155, desc: 'صدور دجاج بانية ذهبية مقرمشة تقدم مع مكرونة بالصلصة الحمراء وبطاطس محمرة.', icon: 'fa-plate-wheat', gradient: 'from-amber-800 to-stone-800', badge: '' },
+            { id: 16, name: 'كبدة إسكندراني بالخلطة', category: 'mains', price: 140, desc: 'كبدة بلدي طازجة مطهوة بالثوم والفلفل الأخضر الحار والكمون مع عيش بلدي وسلطة.', icon: 'fa-fire-burner', gradient: 'from-red-950 to-stone-900', badge: '' },
+
+            { id: 17, name: 'سلطة طحينة بالسمسم المحمص', category: 'appetizers', price: 35, desc: 'طحينة خام مع الليمون والكمون وزيت الزيتون البكر.', icon: 'fa-bowl-rice', gradient: 'from-stone-700 to-amber-900', badge: '' },
+            { id: 18, name: 'بابا غنوج مدخن', category: 'appetizers', price: 40, desc: 'باذنجان مشوي على الفحم مع الطحينة والرمان وزيت الزيتون.', icon: 'fa-plate-wheat', gradient: 'from-stone-800 to-neutral-700', badge: '' },
+            { id: 19, name: 'سلطة خضراء بلدي', category: 'appetizers', price: 30, desc: 'تشكيلة طازجة من الطماطم، الخيار، الجرجير، والبصل بتتبيلة الليمون والكمون.', icon: 'fa-carrot', gradient: 'from-emerald-900 to-stone-800', badge: '' },
+            { id: 20, name: 'مخلل مشكل وبطاطس محمرة', category: 'appetizers', price: 45, desc: 'بطاطس مقرمشة ذهبية مع تشكيلة مخللات بيتية.', icon: 'fa-fries', gradient: 'from-amber-800 to-stone-900', badge: '' },
+
+            { id: 21, name: 'أم علي بالمكسرات والقشطة', category: 'desserts', price: 75, desc: 'رقائق مخبوزة مع الحليب الساخن والقشطة وجوز الهند والزبيب.', icon: 'fa-cake-candles', gradient: 'from-amber-800 to-stone-700', badge: 'تحلية' },
+            { id: 22, name: 'أرز بلبن فرن بالآيس كريم', category: 'desserts', price: 65, desc: 'أرز بلبن كريمي محمر في الفرن مع إضافة اختيارية.', icon: 'fa-ice-cream', gradient: 'from-stone-700 to-amber-800', badge: '' },
+
+            { id: 23, name: 'شاي بالنعناع / قهوة تركي', category: 'drinks', price: 30, desc: 'مشروبات ساخنة طازجة لتحضيرها بعد الوجبة.', icon: 'fa-mug-hot', gradient: 'from-stone-900 to-amber-950', badge: '' },
+            { id: 24, name: 'عصير قصب بالليمون / مياه غازية', category: 'drinks', price: 25, desc: 'مشروبات باردة منعشة تناسب المشويات.', icon: 'fa-glass-water', gradient: 'from-emerald-950 to-stone-900', badge: '' }
+        ];
+
+        let activeCategory = 'all';
+        let cart = [];
+
+        function renderTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = categories.map(cat => {
+                const active = cat.id === activeCategory;
+                return `
+                    <button onclick="selectCategory('${cat.id}')" class="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all ${active ? 'bg-espresso text-gold shadow-md' : 'bg-white text-espresso hover:bg-gold/20 border border-espresso/10'}">
+                        <i class="fa-solid ${cat.icon}"></i>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(id) {
+            activeCategory = id;
+            renderTabs();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const items = activeCategory === 'all' ? menuItems : menuItems.filter(i => i.category === activeCategory);
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-espresso/10 flex flex-col">
+                    <div class="h-36 bg-gradient-to-br ${item.gradient} relative flex items-center justify-center text-gold text-5xl">
+                        <i class="fa-solid ${item.icon}"></i>
+                        ${item.badge ? `<span class="absolute top-3 right-3 bg-gold text-espresso text-xs font-extrabold px-3 py-1 rounded-full">${item.badge}</span>` : ''}
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start gap-2 mb-2">
+                            <h4 class="text-lg font-extrabold text-espresso">${item.name}</h4>
+                            <span class="text-amberGold font-extrabold whitespace-nowrap">${item.price} ج.م</span>
+                        </div>
+                        <p class="text-sm text-espresso/70 leading-relaxed mb-5 flex-1">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full bg-espresso hover:bg-gold hover:text-espresso text-cream font-bold py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...item, qty: 1 });
+            updateCartUI();
+            showToast(`تمت إضافة "${item.name}" إلى السلة`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            badge.textContent = totalQty;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center text-espresso/60 py-12">السلة فارغة حالياً. أضف وجبات من القائمة.</div>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-4 rounded-xl border border-espresso/10 flex items-center justify-between gap-3">
+                        <div>
+                            <h5 class="font-bold text-espresso text-sm">${item.name}</h5>
+                            <p class="text-xs text-amberGold font-bold">${item.price * item.qty} ج.م</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-cream border border-espresso/20 font-bold">-</button>
+                            <span class="font-extrabold text-sm w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-cream border border-espresso/20 font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const delivery = subtotal > 0 ? 25 : 0;
+            document.getElementById('cart-subtotal').textContent = `${subtotal} ج.م`;
+            document.getElementById('cart-delivery').textContent = `${delivery} ج.م`;
+            document.getElementById('cart-total').textContent = `${subtotal + delivery} ج.م`;
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضف وجبات أولاً.');
+                return;
+            }
+            const lines = cart.map(i => `• ${i.name} (${i.qty}) = ${i.price * i.qty} ج.م`).join('%0A');
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const delivery = 25;
+            const text = `طلب جديد من مطعم مجر:%0A${lines}%0Aالتوصيل: ${delivery} ج.م%0Aالإجمالي: ${subtotal + delivery} ج.م%0Aالعنوان: مصر / كفر الشيخ / سخا / امام صالون الكومي`;
+            window.open(`https://wa.me/201014493701?text=${text}`, '_blank');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        renderTabs();
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
